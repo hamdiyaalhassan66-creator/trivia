@@ -138,7 +138,7 @@ Object.assign(PG,{
 charades:{n:"Charades",g:"ACT",c:"#FFD8B8",s:"Act it out, no words"},
 heads:{n:"Tilt It",g:"HEAD",c:"#D8F0FF",s:"Guess from your friends’ clues"},
 whoami:{n:"Who Am I?",g:"WHO",c:"#EBDDFF",s:"Yes or no questions"},
-wrong:{n:"Silly Answers",g:"HA!",c:"#FFF0B8",s:"Wrong answers only"},
+wrong:{n:"Wrong Answers",g:"HA!",c:"#FFF0B8",s:"Wrong answers only"},
 likely:{n:"Who’s Most Likely",g:"WHO?",c:"#FFD6D6",s:"Count to three, point"},
 bomb:{n:"Pass the Bomb",g:"BOOM",c:"#FFD0C2",s:"Don’t hold it when it goes off"},
 deep:{n:"Deep Talk",g:"TALK",c:"#D6EEE0",s:"Questions that go deeper"},
