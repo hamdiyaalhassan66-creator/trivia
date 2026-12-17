@@ -43,11 +43,9 @@ h1{margin:8px 0 20px;font-size:36px;line-height:1.1;font-weight:800}
 #app.wide{max-width:none}
 .hm{--pad:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--cw:clamp(150px,17vw,260px);background:#EDEDED;color:#000;min-height:100dvh;font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.02em}
 .hm button{font-family:inherit;font-weight:inherit;letter-spacing:inherit}
-.hm-hero{position:relative;min-height:clamp(340px,32vw,480px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:56px var(--pad) 24px;text-align:center;overflow:hidden}
-.hm-logo{position:absolute;left:var(--pad);top:20px;font-size:20px;font-weight:600;letter-spacing:.04em}
-.hm h1{margin:0;font-size:36px;line-height:44px;font-weight:500;letter-spacing:-.025em}
-.hm-play{height:44px;padding:10px 16px;border:0;border-radius:16px;background:#fff;color:#000;font-size:16px;line-height:19px}
-.hm-main{display:flex;flex-direction:column;gap:40px;margin-top:9px;padding:0 var(--pad) 56px}
+.hm-top{padding:20px var(--pad) 16px}
+.hm-logo{font-size:20px;font-weight:600;letter-spacing:.04em}
+.hm-main{display:flex;flex-direction:column;gap:40px;padding:0 var(--pad) 56px}
 .hm-sec{display:flex;flex-direction:column;gap:16px}
 .hm-h{display:flex;align-items:center;gap:4px;align-self:flex-start;padding:0;border:0;background:none;color:#000;font-size:20px;line-height:24px}
 .hm-row{display:flex;gap:16px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
@@ -56,12 +54,8 @@ h1{margin:8px 0 20px;font-size:36px;line-height:1.1;font-weight:800}
 .hm-play:focus-visible,.hm-h:focus-visible,.gc:focus-visible{outline:3px solid #000;outline-offset:3px}
 
 /* Game of the day hero + responsive breakpoints */
-.hm-sub{margin:0;font-size:15px;line-height:18px;color:#3a3a3a}
-.hm-play{margin-top:8px}
 @media (min-width:600px){.hm{--pad:max(24px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}}
 
-@media (max-height:500px) and (orientation:landscape){.hm-hero{min-height:220px;padding-top:48px}.ha{width:56px}.hm-sub{display:none}}
-@media (min-width:1900px){.hm-hero,.hm-main{max-width:1800px;margin-left:auto;margin-right:auto}}
 /* Other screens: wider column and larger type on tablet and desktop */
 @media (min-width:700px){#app:not(.wide){max-width:640px}.q{font-size:34px}.cl{font-size:30px}.card{min-height:300px}}
 @media (min-width:1100px){#app:not(.wide){max-width:720px}}
@@ -75,7 +69,7 @@ h1{margin:8px 0 20px;font-size:36px;line-height:1.1;font-weight:800}
 .ga *{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ga .m{fill:var(--mid)}.ga .f{fill:var(--ink)}.ga .w{fill:var(--bgc)}
 .ga text{fill:var(--ink);stroke:none;font-family:Inter,system-ui,sans-serif;font-weight:700}
-.ha{position:static;width:clamp(200px,26vw,320px);height:auto;aspect-ratio:200/150;margin-bottom:4px}
-.hm-tag{padding:4px 10px;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;line-height:16px}
-@media (max-width:599px){.hm{--cw:44vw}.hm-row{gap:12px}.hm-main{gap:28px}.hm h1{font-size:24px;line-height:30px}.hm-h{font-size:17px;line-height:20px}.gn{font-size:14px;line-height:17px}.hm-sub{font-size:13px;line-height:16px}.hm-play{height:40px;font-size:14px}.hm-hero{min-height:300px}.ha{width:176px}}
+@media (max-width:599px){.hm{--cw:44vw}.hm-row{gap:12px}.hm-main{gap:28px}.hm-h{font-size:17px;line-height:20px}.gn{font-size:14px;line-height:17px}}
 @media (max-width:1100px){.gs{display:none}}
+
+.gb{position:absolute;z-index:2;left:max(12px,calc(var(--cw)*.075));bottom:max(12px,calc(var(--cw)*.075));padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.62);color:var(--txt);font-size:12px;line-height:16px;font-weight:600}
