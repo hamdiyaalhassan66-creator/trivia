@@ -5,7 +5,8 @@ function hmMix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p
 function hmVars(c,i){const sh=[0,.12,.06][i%3],t=hmMix(c[0],"#ffffff",sh),b=hmMix(c[1],"#ffffff",sh);
 return`--ink:${c[2]};--mid:${hmMix(b,c[2],.22)};--bgc:${b};--txt:${c[3]};--bd:${hmMix(b,c[2],.25)};background:linear-gradient(180deg,${t},${b})`}
 /* Generated thumbnails: the title is part of the image, so these cards show no text. bg = letterbox colour for the hero. */
-const THUMB={imp:{src:"img/imposter.webp",bg:"#D8D8D8",d:"Find out who’s bluffing"}};
+const THUMB={imp:{src:"img/imposter.webp",bg:"#4698AD",d:"Find out who’s bluffing"}};
+["truth","never","wyr","charades","heads","wrong","likely","bomb","murder","fake"].forEach(k=>THUMB[k]={src:`img/${k}.webp`,bg:"#4698AD"});
 const HM_USER='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 function hmPlayers(id){const m=INFO[id]&&String(INFO[id].p).match(/\d+/);return m?m[0]:"1"}
 function hmCard(id,k,i){const m=hmItem(id),t=THUMB[id],d=(t&&t.d)||m.s,

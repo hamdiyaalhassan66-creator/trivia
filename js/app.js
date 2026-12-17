@@ -133,7 +133,7 @@ function pOut(){P.alive.splice(P.i,1);if(P.alive.length>1)P.i%=P.alive.length;el
 function ptick(){if(view!=="party"||P.g!=="chain"||P.alive.length<2){clearInterval(P.tm);return}const b=$("pbar");if(!b)return;const l=Math.max(0,12-(Date.now()-P.t0)/1000);b.style.width=(l/12*100)+"%";if(l<=0)pOut()}
 Object.assign(PG,{
 charades:{n:"Charades",g:"ACT",c:"#FFD8B8",s:"Act it out, no words"},
-heads:{n:"Forehead Guess",g:"HEAD",c:"#D8F0FF",s:"Guess from your friends’ clues"},
+heads:{n:"Tilt It",g:"HEAD",c:"#D8F0FF",s:"Guess from your friends’ clues"},
 whoami:{n:"Who Am I?",g:"WHO",c:"#EBDDFF",s:"Yes or no questions"},
 wrong:{n:"Silly Answers",g:"HA!",c:"#FFF0B8",s:"Wrong answers only"},
 likely:{n:"Who’s Most Likely",g:"WHO?",c:"#FFD6D6",s:"Count to three, point"},
@@ -196,18 +196,15 @@ function ptick2(){if(view!=="party"||!NEWG[P.g]){clearInterval(P.tm);return}
 if(P.g==="bomb"){if(Date.now()-P.t0>P.fuse){clearInterval(P.tm);P.ph="boom";render()}return}
 if(P.ph!=="play")return;const b=$("pbar"),l=Math.max(0,60-(Date.now()-P.t0)/1000);if(b)b.style.width=(l/60*100)+"%";if(l<=0){clearInterval(P.tm);P.sc[P.i]+=P.ts;P.turn++;P.ph="over";render()}}
 Object.assign(PG,{
-spy:{n:"Spy",g:"SPY",c:"#D9E4FF",s:"Find the spy, or fool them"},
 murder:{n:"Murder",g:"WINK",c:"#FFD0D0",s:"Spot the killer’s wink"},
 werewolf:{n:"Werewolf",g:"WOLF",c:"#E1D8F5",s:"The village hunts the wolves"}});
-Object.assign(NEWG,{spy:"roles",murder:"roles",werewolf:"roles"});
+Object.assign(NEWG,{murder:"roles",werewolf:"roles"});
 Object.assign(INFO,{
-spy:{t:"top night party family",p:"3-8",how:["Pass the phone around. Each player taps to see their card in private, then hides it.","Everyone sees the same place, except the spy, who doesn’t know it.","Take turns asking each other questions about the place. Stay vague enough to hide it from the spy, but specific enough to prove you know it.","Vote on who the spy is. A caught spy gets one guess at the place. Tap Reveal to check."]},
 murder:{t:"night party",p:"3-8",how:["Pass the phone around. One player is the killer, one is the detective, and the rest are innocent.","Everyone mingles and chats. The killer secretly winks at players to eliminate them.","If you get winked at, count to five, then announce you’re dead. Tap your name to mark it.","The detective may accuse one player. Tap Reveal to see if they were right."]},
 werewolf:{t:"night party family",p:"5-8",how:["Pick a narrator who doesn’t play. Add only the players’ names.","Pass the phone around so each player sees their role in private.","The narrator reads each night step aloud. Players close their eyes and act when called.","In the morning, announce who was eliminated. Everyone discusses and votes someone out. Repeat until the werewolves are caught or outnumber the villagers."]}});
 const WS=["Everyone, close your eyes.","Werewolves, open your eyes and silently choose a victim.","Werewolves, close your eyes.","Seer, open your eyes and point at one player. The narrator nods if they’re a werewolf.","Seer, close your eyes.","Everyone, open your eyes. Announce who was eliminated, then discuss and vote."];
 const sh=n=>shuf([...Array(n).keys()]);
 function dealRoles(g,n){const o=sh(n),A=P.names.map(()=>0),N=i=>esc(P.names[i]);
-if(g==="spy"){const L=rnd(["Hospital","Beach","School","Airport","Market","Restaurant","Stadium","Bus station"]);P.rev=`The spy was ${N(o[0])}. The place was ${L}.`;return A.map((_,i)=>i===o[0]?{t:"You are the spy",x:"Work out the place without giving yourself away."}:{t:L,x:"Don’t say it. Ask questions only someone who knows the place could answer."})}
 if(g==="murder"){P.rev=`The killer was ${N(o[0])}. The detective was ${N(o[1])}.`;return A.map((_,i)=>i===o[0]?{t:"You are the killer",x:"Wink at players to eliminate them. Don’t get caught."}:i===o[1]?{t:"You are the detective",x:"Find the killer. You may accuse once."}:{t:"You are innocent",x:"If someone winks at you, count to five, then say you’re dead."})}
 const w=n>=7?2:1,ws=o.slice(0,w);P.rev=`The werewolves were ${ws.map(N).join(" and ")}. The seer was ${N(o[w])}.`;
 return A.map((_,i)=>ws.includes(i)?{t:"You are a werewolf",x:"Each night, silently agree on a victim with the other werewolf."}:i===o[w]?{t:"You are the seer",x:"Each night you may learn whether one player is a werewolf."}:{t:"You are a villager",x:"Find the werewolves before they get you."})}
@@ -218,7 +215,7 @@ else if(P.ph==="end")b=card(`<div class="lbl">Reveal</div><p class="cl">${P.rev}
 else{const chips=`<div class="chips">${P.names.map((n,i)=>`<button class="chip ${P.out.includes(i)?"on":""}" onclick="rlOut(${i})">${esc(n)}${P.out.includes(i)?" (out)":""}</button>`).join("")}</div>`;
 if(g==="werewolf"){const st=P.step%WS.length,day=st===WS.length-1;
 b=card(`<div class="lbl">${day?"Day":"Night"} · narrator reads aloud</div><p class="q">${WS[st]}</p>`)+`<div class="sheet">${day?chips:""}${P.peek?`<div class="fb"><span>${P.names.map((n,i)=>esc(n)+": "+P.cards[i].t.replace("You are ","")).join("<br>")}</span></div>`:""}<button class="btn" onclick="P.step++;render()">${day?"Start next night":"Next"}</button><button class="mix" onclick="P.peek=!P.peek;render()"><span>Narrator only: ${P.peek?"hide":"show"} roles</span><span>›</span></button><button class="link" onclick="P.ph='end';render()">Reveal roles and end</button></div>`}
-else b=card(`<p class="q">Everyone has a card</p><div class="lbl">${g==="spy"?"Take turns asking each other questions about the place. Then vote on who the spy is, or the spy can guess the place.":"The killer eliminates players with a wink. Tap a name to mark someone out."}</div>`)+`<div class="sheet">${g==="murder"?chips:""}<button class="btn" onclick="P.ph='end';render()">Reveal</button></div>`}
+else b=card(`<p class="q">Everyone has a card</p><div class="lbl">The killer eliminates players with a wink. Tap a name to mark someone out.</div>`)+`<div class="sheet">${g==="murder"?chips:""}<button class="btn" onclick="P.ph='end';render()">Reveal</button></div>`}
 return top+b}
 function rlNext(){P.i++;if(P.i>=P.names.length){P.ph="main";P.i=0}else P.ph="pass";render()}
 function rlOut(i){const j=P.out.indexOf(i);j<0?P.out.push(i):P.out.splice(j,1);render()}
