@@ -53,7 +53,7 @@ else{G.lives--;if(G.lives<=0)return finish(false,0,"The word was "+q.w+".")}
 render()}
 function next(){if(G.i<G.qs.length-1){G.i++;begin()}else{view="result";render();window.scrollTo(0,0)}}
 function home_(){if(G)clearInterval(G.tm);view="home";render()}
-const V={home,play,result};function render(){$("app").innerHTML=(V[view]||home)()}
+const V={home:()=>homeX(),play,result};function render(){$("app").className=view==="home"?"wide":"";$("app").innerHTML=(V[view]||V.home)()}
 function home(){return `<div class="hero"><div class="row"><span>TRIVIA</span><span>Prototype</span></div><p class="sm">Daily Challenge · 5 questions</p><h1>Ready for today’s round?</h1><button class="btn" onclick="start('daily')">Play now</button></div>
 <div class="sheet"><b>Pick a category</b><div class="grid">${Object.entries(CATS).map(([k,c])=>`<button class="tile" style="background:${c.c}" onclick="start('${k}')"><span class="gl">${c.g}</span><span><b>${c.n}</b><small>${c.s}</small>${best(k)?`<small>Best ${best(k)}</small>`:""}</span></button>`).join("")}</div>
 <button class="mix" onclick="start('mix')"><span>Quick Mix: surprise me</span><span>›</span></button>
