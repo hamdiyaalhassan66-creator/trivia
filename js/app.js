@@ -64,7 +64,6 @@ const segs=G.qs.map((_,i)=>`<i class="${i<G.i||(i===G.i&&a)?"on":""}"></i>`).joi
 let body="";
 if(q.t==="show")body=`<div class="lbl">Clue ${G.clues} of 3 · worth ${[300,200,100][G.clues-1]}</div>`+q.clues.slice(0,G.clues).map(x=>`<p class="cl">${x}</p>`).join("");
 else if(q.t==="artist")body=`<div class="lbl">Whose songs are these?</div>`+q.clues.map(x=>`<p class="cl">${x}</p>`).join("");
-else if(q.t==="lyric")body=`<div class="lbl">Finish the line</div><p class="q">“${q.q}”</p>${a?`<div class="lbl">${q.song}</div>`:""}`;
 else if(q.t==="tf")body=`<div class="lbl">True or false?</div><p class="q">${q.q}</p>`;
 else body=`<div class="lbl">Hint</div><p class="cl">${q.h}</p><div class="slots">${[...q.w].map(l=>`<span>${G.g.includes(l)||a?l:""}</span>`).join("")}</div><div class="lbl">Lives ${"●".repeat(G.lives)}${"○".repeat(6-G.lives)}</div>`;
 let ans="";
