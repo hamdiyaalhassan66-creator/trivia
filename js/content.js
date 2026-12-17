@@ -21,6 +21,20 @@ Q.push(
 {t:"word",w:"LANTERN",h:"A portable light with a handle."},
 {t:"word",w:"VOLCANO",h:"A mountain that erupts."},
 {t:"word",w:"BASKET",h:"A woven container for carrying things."});
+// Finish The Lyrics: public-domain songs only.
+Q.push(
+{t:"lyric",song:"Twinkle Twinkle Little Star",q:"Twinkle, twinkle, little star, how I wonder…",a:"what you are",o:["what you are","where you are","who you are","why you shine"]},
+{t:"lyric",song:"Row, Row, Row Your Boat",q:"Row, row, row your boat, gently down the…",a:"stream",o:["stream","river","creek","lake"]},
+{t:"lyric",song:"Amazing Grace",q:"Amazing grace, how sweet the…",a:"sound",o:["sound","song","voice","day"]},
+{t:"lyric",song:"Jingle Bells",q:"Dashing through the snow, in a one-horse…",a:"open sleigh",o:["open sleigh","wooden sled","golden coach","farmer’s cart"]},
+{t:"lyric",song:"Mary Had a Little Lamb",q:"Mary had a little lamb, its fleece was white as…",a:"snow",o:["snow","milk","cloud","cotton"]},
+{t:"lyric",song:"Baa, Baa, Black Sheep",q:"Baa, baa, black sheep, have you any…",a:"wool",o:["wool","milk","corn","hay"]},
+{t:"lyric",song:"London Bridge",q:"London Bridge is falling down, my fair…",a:"lady",o:["lady","maiden","darling","princess"]},
+{t:"lyric",song:"Take Me Out to the Ball Game",q:"Take me out to the ball game, take me out with the…",a:"crowd",o:["crowd","team","band","boys"]},
+{t:"lyric",song:"Oh! Susanna",q:"Oh, I come from Alabama with my banjo on my…",a:"knee",o:["knee","back","arm","lap"]},
+{t:"lyric",song:"Home on the Range",q:"Home, home on the range, where the deer and the antelope…",a:"play",o:["play","stay","roam","graze"]},
+{t:"lyric",song:"My Bonnie",q:"My Bonnie lies over the…",a:"ocean",o:["ocean","mountain","river","meadow"]},
+{t:"lyric",song:"Oh My Darling, Clementine",q:"In a cavern, in a canyon, excavating for a…",a:"mine",o:["mine","well","cave","stone"]});
 TR.push("What’s the silliest thing you’ve ever cried about?","What’s a rule you’ve broken that you’d break again?","Who here knows you best, and what do they know?","What’s the most spontaneous thing you’ve done?");
 DR.push("Talk like a news reporter until your next turn.","Do your best runway walk across the room.","Say the alphabet backwards, as fast as you can.","Let someone give you a funny nickname for the rest of the game.");
 NV.push("sung in the shower and hit every note wrong.","pretended to know a song I’d never heard.","been caught talking to myself.","taken a photo of food before eating it.","left a message on read for days.","cried at an advert.");
