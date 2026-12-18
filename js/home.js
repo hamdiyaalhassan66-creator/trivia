@@ -21,8 +21,8 @@ if(id==="daily")return{n:"Daily Challenge",s:"Same 5 for everyone",go:"start('da
 if(id==="mix")return{n:"Quick Mix",s:"Surprise me",go:"start('mix')"};
 return{n:PG[id].n,s:PG[id].s,go:`info('${id}')`}}
 function hmSections(){const by=t=>Object.keys(PG).filter(k=>INFO[k]&&INFO[k].t.split(" ").includes(t));
-return[["Featured games","g",["daily","mix","imp","wyr","charades","fake"]],["Trivia games","b",["show","artist","lyric","tf","word","gk","flag","pic","brain","feud","song","five","fast","jeo"]],["Party games","n",by("party")],["Drinking games (18+)","o",by("drink")],["Family favorites","y",by("family")],["Date night","r",by("date")]]}
-function hmDaily(){const ids=[...Object.keys(CATS),...Object.keys(PG)],h=hash(new Date().toDateString()),f=["g","b","o","r","y"][h%5];
+return[["Featured games","g",["daily","mix","imp","wyr","charades","fake"]],["Trivia games","b",["show","artist","lyric","tf","word","gk","flag","pic","brain","feud","song","five","fast","jeo"]],["Party games","n",by("party")],["Drinking games (18+)","o",by("drink")],["Family favorites","y",by("family")],["Date night","r",by("date")],["18+ & Spicy games","s",by("spicy")]]}
+function hmDaily(){const ids=[...Object.keys(CATS),...Object.keys(PG).filter(k=>!k.startsWith("sx"))],h=hash(new Date().toDateString()),f=["g","b","o","r","y"][h%5];
 return{id:ids[h%ids.length],c:HM_C[f]}}
 function hmNext(b){const r=b.parentNode.querySelector(".hm-row"),end=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;
 r.scrollTo({left:end?0:r.scrollLeft+r.clientWidth*.8,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
