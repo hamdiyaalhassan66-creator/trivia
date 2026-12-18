@@ -199,26 +199,22 @@ function ptick2(){if(view!=="party"||!NEWG[P.g]){clearInterval(P.tm);return}
 if(P.g==="bomb"){if(Date.now()-P.t0>P.fuse){clearInterval(P.tm);P.ph="boom";render()}return}
 if(P.ph!=="play")return;const b=$("pbar"),l=Math.max(0,60-(Date.now()-P.t0)/1000);if(b)b.style.width=(l/60*100)+"%";if(l<=0){clearInterval(P.tm);P.sc[P.i]+=P.ts;P.turn++;P.ph="over";render()}}
 Object.assign(PG,{
-murder:{n:"Murder",g:"WINK",c:"#FFD0D0",s:"Spot the killer’s wink"},
-werewolf:{n:"Werewolf",g:"WOLF",c:"#E1D8F5",s:"The village hunts the wolves"}});
-Object.assign(NEWG,{murder:"roles",werewolf:"roles"});
+murder:{n:"Murder",g:"WINK",c:"#FFD0D0",s:"Spot the killer’s wink"}});
+Object.assign(NEWG,{murder:"roles"});
 Object.assign(INFO,{
 murder:{t:"night party",p:"3-8",how:["Pass the phone around. One player is the killer, one is the detective, and the rest are innocent.","Everyone mingles and chats. The killer secretly winks at players to eliminate them.","If you get winked at, count to five, then announce you’re dead. Tap your name to mark it.","The detective may accuse one player. Tap Reveal to see if they were right."]},
-werewolf:{t:"night party family",p:"5-8",how:["Pick a narrator who doesn’t play. Add only the players’ names.","Pass the phone around so each player sees their role in private.","The narrator reads each night step aloud. Players close their eyes and act when called.","In the morning, announce who was eliminated. Everyone discusses and votes someone out. Repeat until the werewolves are caught or outnumber the villagers."]}});
+});
 const WS=["Everyone, close your eyes.","Werewolves, open your eyes and silently choose a victim.","Werewolves, close your eyes.","Seer, open your eyes and point at one player. The narrator nods if they’re a werewolf.","Seer, close your eyes.","Everyone, open your eyes. Announce who was eliminated, then discuss and vote."];
 const sh=n=>shuf([...Array(n).keys()]);
 function dealRoles(g,n){const o=sh(n),A=P.names.map(()=>0),N=i=>esc(P.names[i]);
 if(g==="murder"){P.rev=`The killer was ${N(o[0])}. The detective was ${N(o[1])}.`;return A.map((_,i)=>i===o[0]?{t:"You are the killer",x:"Wink at players to eliminate them. Don’t get caught."}:i===o[1]?{t:"You are the detective",x:"Find the killer. You may accuse once."}:{t:"You are innocent",x:"If someone winks at you, count to five, then say you’re dead."})}
-const w=n>=7?2:1,ws=o.slice(0,w);P.rev=`The werewolves were ${ws.map(N).join(" and ")}. The seer was ${N(o[w])}.`;
-return A.map((_,i)=>ws.includes(i)?{t:"You are a werewolf",x:"Each night, silently agree on a victim with the other werewolf."}:i===o[w]?{t:"You are the seer",x:"Each night you may learn whether one player is a werewolf."}:{t:"You are a villager",x:"Find the werewolves before they get you."})}
+}
 function rolesView(g,card,end,nm){let b="";const top=`<div class="top"><button class="link" onclick="home_()">Back</button></div>`;
 if(P.ph==="pass")b=card(`<p class="q">Pass the phone to ${nm}</p><div class="lbl">Keep the screen hidden from everyone else</div>`)+`<div class="sheet"><button class="btn" onclick="P.ph='show';render()">I’m ${nm}, show my card</button></div>`;
 else if(P.ph==="show"){const k=P.cards[P.i];b=card(`<p class="q">${k.t}</p><div class="lbl">${k.x}</div>`)+`<div class="sheet"><button class="btn" onclick="rlNext()">Hide and pass on</button></div>`}
 else if(P.ph==="end")b=card(`<div class="lbl">Reveal</div><p class="cl">${P.rev}</p>`)+`<div class="sheet">${end}</div>`;
 else{const chips=`<div class="chips">${P.names.map((n,i)=>`<button class="chip ${P.out.includes(i)?"on":""}" onclick="rlOut(${i})">${esc(n)}${P.out.includes(i)?" (out)":""}</button>`).join("")}</div>`;
-if(g==="werewolf"){const st=P.step%WS.length,day=st===WS.length-1;
-b=card(`<div class="lbl">${day?"Day":"Night"} · narrator reads aloud</div><p class="q">${WS[st]}</p>`)+`<div class="sheet">${day?chips:""}${P.peek?`<div class="fb"><span>${P.names.map((n,i)=>esc(n)+": "+P.cards[i].t.replace("You are ","")).join("<br>")}</span></div>`:""}<button class="btn" onclick="P.step++;render()">${day?"Start next night":"Next"}</button><button class="mix" onclick="P.peek=!P.peek;render()"><span>Narrator only: ${P.peek?"hide":"show"} roles</span><span>›</span></button><button class="link" onclick="P.ph='end';render()">Reveal roles and end</button></div>`}
-else b=card(`<p class="q">Everyone has a card</p><div class="lbl">The killer eliminates players with a wink. Tap a name to mark someone out.</div>`)+`<div class="sheet">${g==="murder"?chips:""}<button class="btn" onclick="P.ph='end';render()">Reveal</button></div>`}
+b=card(`<p class="q">Everyone has a card</p><div class="lbl">The killer eliminates players with a wink. Tap a name to mark someone out.</div>`)+`<div class="sheet">${chips}<button class="btn" onclick="P.ph='end';render()">Reveal</button></div>`}
 return top+b}
 function rlNext(){P.i++;if(P.i>=P.names.length){P.ph="main";P.i=0}else P.ph="pass";render()}
 function rlOut(i){const j=P.out.indexOf(i);j<0?P.out.push(i):P.out.splice(j,1);render()}

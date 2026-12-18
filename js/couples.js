@@ -1,20 +1,15 @@
 /* Couples and date night games. Add prompts to DB; the engine handles each mode. */
 const cQ=(q,...o)=>({q,o}),cN=q=>({q,o:"n"}),cZ=(q,a,...o)=>({q,a,o:[a,...o]});
 const CP=[
-["cq","Couples Quiz","QA","How well do you really know each other?","guess","#FFD6EC"],
 ["kwm","How Well Do You Know Me?","ME?","Favourites, habits and memories","guess","#FFDDE9"],
 ["ll","Love Languages","LOVE","How you give and receive love","lang","#F9D5F0"],
 ["ctd","Truth or Dare: Couples","T/D","Romantic truths, sweet dares","td","#FFD0DC"],
-["cwyr","Would You Rather: Couples","A/B","Romantic and funny choices","match","#FFE0E8"],
 ["cnhie","Never Have I Ever: Couples","NHIE","Reveal the sweet and funny secrets","tap","#FFD9EC"],
 ["nwg","The Newlywed Game","MR","Predict your partner’s answers","guess","#FFE3DA"],
 ["ttl","Two Truths and a Lie","2+1","Spot the lie","lie","#F5D6F5"],
 ["fi","First Impressions","1st","What you thought when you met","deck","#FFD6E6"],
 ["ols","Our Love Story","OLS","Test your memory of your journey","deck","#FFDCE0"],
-["gma","Guess My Answer","GMA","Predict how your partner would respond","guess","#FADDF2"],
 ["rt","Relationship Trivia","TRIV","Love, romance and dating trivia","quiz","#FFD6EC"],
-["wml","Who’s Most Likely To?","WHO?","Which of you is more likely to…","match","#FFE0D6"],
-["lol","Love or Lie","L/L","Real story or made up?","lie","#EED8FA"],
 ["tot","This or That: Couples","A|B","Quick romantic choices","match","#FFE3EE"],
 ["fts","Finish the Sentence","…","Complete the romantic prompts","deck","#FFD9E3"],
 ["ml","Memory Lane","MEM","Special moments and shared memories","deck","#FFE0D9"],
@@ -35,33 +30,22 @@ match:["Pass the phone so each of you picks an answer in private.","Both picks a
 quiz:["Take turns answering multiple choice questions.","Tap an answer. Each correct answer is +1.","10 questions per game.","The higher score wins."],
 lang:["Each player answers 10 quick questions in private, passing the phone between you.","Each question asks which of two things means more to you.","See each player’s love language and how they compare."],
 ttl:["Take turns as the storyteller. The phone says who.","The storyteller privately picks which of their three statements is the lie, then says all three aloud.","Pass the phone. The other player taps the statement they think is the lie.","A correct guess is +1 for the guesser. If they’re fooled, the storyteller gets +1. 6 rounds."],
-lol:["Take turns as the storyteller. The phone says who.","The storyteller reads the prompt and privately picks whether their story is real or made up.","They tell the story aloud, then pass the phone. The other player taps Real or Made up.","A correct guess is +1 for the guesser. If they’re fooled, the storyteller gets +1. 6 rounds."],
-cnhie:["Read the card aloud. It starts with “Never have I ever”.","Tap the name of anyone who has done it. Tap both if you both have.","Tap Next card. The tally shows who has done the most.","No drinking needed. It’s about the stories."],
+cnhie:["Read the card aloud. It starts with “Never have I ever”.","Tap the name of anyone who has done it. Tap both if you both have.","Tap Next card. The tally shows who has done the most.","Playing with drinks is optional and for adults only."],
 fb:["Read the challenge aloud.","Take turns delivering your best line. Try not to laugh.","Tap the name of whoever won the round.","Tap Next card. The tally shows the smoothest flirt."],
 q36:["Sit somewhere comfortable and put other screens away.","The questions are in order and get more personal across three sets of 12.","Both of you answer every question. Listen fully before you reply.","Tap Next question. Stop whenever you like."],
 dnr:["Tap to reveal tonight’s idea: an activity, a challenge or a conversation.","Do it together.","Tap Spin again for another idea."],
-wml:["Pass the phone so each of you picks which partner fits the question, in private.","Both picks are revealed together.","If you both pick the same person, it’s a match.","10 questions per game."]};
+};
 const CG={},CD={
 fi:{lead:"First impressions"},ols:{lead:"Our love story"},fts:{lead:"Finish the sentence"},ml:{lead:"Memory lane"},
 hmr:{lead:"Answer, then your partner confirms"},dnr:{lead:"Tonight’s pick",btn:"Spin again",nw:1}};
 const dArt=t=>person(50,108,22,"s")+person(150,108,22,"n")+`<path class="m" transform="translate(100 52) scale(.95)" d="${HEART}"/><text x="100" y="58" font-size="${t.length>3?12:16}" text-anchor="middle">${t}</text>`;
-CP.forEach(([id,n,g,s,m,c])=>{CG[id]={m};PG[id]={n,g,c,s};NG[id]=1;INFO[id]={t:"date two",p:"2",max:2,how:CHW[id]||CHW[m]};ART[id]=dArt(g)});
+CP.forEach(([id,n,g,s,m,c])=>{CG[id]={m};PG[id]={n,g,c,s};NG[id]=1;INFO[id]={t:id==="ctd"||id==="cnhie"?"date two drink":"date two",p:"2",max:2,how:CHW[id]||CHW[m]};ART[id]=dArt(g)});
 
 const LL=["Words of affirmation","Quality time","Gifts","Acts of service","Physical touch"],
 LS=["Hearing “I’m proud of you”","Undistracted time together","A thoughtful surprise","Help with something I’m dreading","A long, warm hug"],
 LP=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]];
 
 const DB={
-cq:[cQ("Favourite way to spend a free evening","Movie night","Going out","Cooking at home","An early night"),
-cQ("Morning person or night owl?","Morning person","Night owl"),
-cQ("Go-to comfort food","Jollof","Pizza","Noodles","Chocolate"),
-cQ("Biggest pet peeve","Being late","Loud chewing","A messy room","Slow replies"),
-cQ("Dream holiday","Beach","City break","Mountains","Road trip"),
-cQ("Would most like to receive","A surprise gift","A handwritten note","A planned date","A long hug"),
-cQ("How they handle stress","Talk it out","Go quiet","Stay busy","Sleep it off"),
-cQ("Favourite weather","Hot and sunny","Rainy","Cool and breezy","Cold and cosy"),
-cQ("First thing they do after waking up","Check the phone","Check the time","Drink water","Go back to sleep"),
-cQ("Perfect weekend","An adventure","Total rest","Time with friends","Time with family")],
 kwm:[cQ("Favourite type of music","Afrobeats","Hip hop","Pop","Gospel or soul"),
 cQ("Favourite kind of film","Comedy","Action","Romance","Thriller"),
 cQ("Best way to spend a birthday","A big party","Dinner for two","A quiet day","A trip away"),
@@ -73,26 +57,13 @@ cQ("Superpower they would pick","Flying","Invisibility","Mind reading","Time tra
 cQ("Hardest to say no to","Dessert","A nap","A sale","One more episode"),
 cQ("How they feel about surprises","Loves them","Hates them","Depends","Needs a warning")],
 nwg:[cN("Who said “I love you” first?"),cN("Who is the better cook?"),cN("Who falls asleep first?"),cN("Who is more stubborn?"),cN("Who takes longer to get ready?"),cN("Who is more romantic?"),cN("Who apologises first after an argument?"),cN("Who is the better driver?"),cN("Who gets jealous more easily?"),cQ("Favourite place we’ve been together","A restaurant","A trip","Home","Somewhere outdoors")],
-gma:[cQ("Won a million today: first move","Buy a home","Travel the world","Save it","Share it with family"),
-cQ("Stranded on an island with one thing","My phone","Good food","A book","My partner"),
-cQ("Ideal romantic gesture","A surprise visit","A love letter","A cooked dinner","A weekend trip"),
-cQ("Where would you live?","A big city","A beach town","The countryside","Abroad"),
-cQ("If I forgot our anniversary","Laugh it off","Quietly upset","Tease me for weeks","Plan a redo"),
-cQ("Date night pick","Dinner out","Stay in","Live music","An adventure"),
-cQ("Would rather have more","Time","Money","Energy","Luck"),
-cQ("Relive one day","Our first date","A birthday","Graduation day","An ordinary Sunday"),
-cQ("Best kind of gift","Jewellery","A gadget","An experience","Something handmade"),
-cQ("Quickest way to cheer them up","Food","A hug","A joke","Time alone")],
 ctd:{T:["What’s the sweetest thing I’ve done for you?","What did you first notice about me?","What’s your favourite thing about our relationship?","What’s a habit of mine that secretly makes you laugh?","What’s something you wish we did more often?","When did you realise you liked me?","What’s a fear you’ve never told me about?","What’s a dream you want us to chase together?","What’s your favourite photo of us?","What’s something you’ve been meaning to tell me?"],
 D:["Give your partner a 30 second shoulder massage.","Whisper something sweet in their ear.","Slow dance for one minute.","Look into each other’s eyes for 20 seconds without laughing.","Say three things you love about them in a silly voice.","Draw a heart on their hand.","Recreate your first hug.","Serenade them with any song for 15 seconds.","Plan a surprise date out loud, right now.","Give them a forehead kiss and a compliment."]},
-cwyr:[cQ("Would you rather…","Cuddle on the sofa all day","Explore somewhere new all day"),cQ("Would you rather…","Have a surprise party","Have a quiet dinner for two"),cQ("Would you rather…","Cook together every night","Order food every night"),cQ("Would you rather…","Receive a love letter","Receive a song written for you"),cQ("Would you rather…","Travel the world for a year","Build your dream home"),cQ("Would you rather…","Always know what your partner is thinking","Always know what they’ll say next"),cQ("Would you rather…","Slow dance in the kitchen","Sing together in the car"),cQ("Would you rather…","Marry on a beach","Marry in a big family celebration"),cQ("Would you rather…","Say “I love you” every day","Show it with small actions every day"),cQ("Would you rather…","Have a movie marathon","Have a game marathon")],
 cnhie:["sent a message to my partner and regretted it.","pretended to like something my partner loves.","looked through my partner’s old photos before we met.","practised what to say before calling them.","been jealous for no reason.","cried because of something sweet they did.","hidden a gift I bought for them.","forgotten a date we’d planned.","kept a ticket or memento from one of our dates.","fallen asleep during one of our movie nights.","checked my phone during a date.","told a white lie to avoid an argument."],
 ttl:["Your childhood","Food and eating","Travel","School or work","Hidden talents","Embarrassing moments","Family","Pets and animals"],
 fi:["What did you think when you first saw me?","What did you notice first about me?","What was the first thing I said that made you smile?","Did you think we’d end up together? When did you know?","What did you get wrong about me at first?","What was your first impression of my family or friends?","What was your first thought after our first conversation?","What surprised you most when you got to know me?","What do you remember about what I wore?","When did you first feel nervous around me?"],
 ols:["Where did we first meet? What was the day like?","What did we eat on our first meal together?","What did we do on our first date?","When did we first say “I love you”?","What was our first trip together?","What was our first argument about?","What was the first gift we gave each other?","What song reminds you of us, and why?","When did you know this was serious?","What’s the funniest thing that’s happened to us?"],
 rt:[cZ("In Romeo and Juliet, what is Juliet’s family name?","Capulet","Montague","Verona","Tybalt"),cZ("Which Shakespeare comedy features Beatrice and Benedick?","Much Ado About Nothing","As You Like It","Twelfth Night","The Tempest"),cZ("Which Greek god is the god of love?","Eros","Zeus","Apollo","Hermes"),cZ("What is the traditional gift for a first wedding anniversary?","Paper","Silver","Gold","Pearls"),cZ("Which material is traditional for a 25th wedding anniversary?","Silver","Gold","Ruby","Diamond"),cZ("The Taj Mahal was built as a monument to love in which country?","India","Egypt","Turkey","Pakistan"),cZ("Who wrote Pride and Prejudice?","Jane Austen","Charlotte Brontë","Emily Brontë","Mary Shelley"),cZ("On which date is Valentine’s Day?","14 February","14 March","1 February","14 January"),cZ("Which stone is traditional for a 40th wedding anniversary?","Ruby","Emerald","Sapphire","Pearl"),cZ("What is the French phrase for ‘love at first sight’?","Coup de foudre","Joie de vivre","Mon cher","Déjà vu"),cZ("In which city is the Pont des Arts, famous for its love locks?","Paris","Rome","Venice","Prague"),cZ("What is the Roman name for the god of love?","Cupid","Mars","Jupiter","Neptune"),cZ("Which colour rose traditionally means deep love?","Red","Yellow","White","Orange")],
-wml:["Who is most likely to cry at a film?","Who is most likely to get lost on the way?","Who is most likely to say sorry first?","Who is most likely to forget an anniversary?","Who is most likely to plan a surprise?","Who is most likely to fall asleep during a film?","Who is most likely to take too many photos?","Who is most likely to eat the last bite?","Who is most likely to spend too much on a gift?","Who is most likely to start dancing in public?"].map(cN),
-lol:["Tell a story about a time you got lost.","Tell a story about a time you were embarrassed.","Tell a story about a fun trip.","Tell a story about meeting someone famous.","Tell a story about a school memory.","Tell a story about a time you were scared.","Tell a story about a gift gone wrong.","Tell a story about a strange coincidence."],
 tot:[["Beach","Mountains"],["Dinner","Brunch"],["A film at home","A concert out"],["Sunrise","Sunset"],["Texting","Calling"],["Surprise","Plan"],["Sweet","Salty"],["Road trip","Flight"],["Dance floor","Dinner table"],["A hug","A kiss"],["A coffee date","An ice cream date"],["Spontaneous","Scheduled"]].map(p=>cQ("This or that?",...p)),
 fts:["I feel most loved when…","I felt closest to you when…","One thing I admire about you is…","My favourite thing we do together is…","I love it when you…","I knew I was falling for you when…","Something I’d love for us to try is…","I feel proud of you when…","A little thing you do that I never mention is…","If I could freeze one moment with you, it would be…","I feel safest when…","In ten years I hope we…"],
 ml:["What’s your favourite memory of us?","Which date night would you repeat?","What’s the best meal we’ve shared?","Which outing made you laugh the most?","What small moment do you think about often?","Which celebration was the most special?","What’s the best surprise we’ve had?","When did we laugh until we cried?","What’s the sweetest thing I’ve done for you?","Which photo of us is your favourite, and why?"],

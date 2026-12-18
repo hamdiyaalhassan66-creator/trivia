@@ -14,7 +14,6 @@ Object.entries({
 "#A03E8E":"fast mafia song whoami chain",
 "#A94195":"guilty hint tabuu twit",
 "#AA5425":"truth never bomb shot",
-"#4698AD":"fake"
 }).forEach(([bg,ids])=>ids.split(" ").forEach(k=>THUMB[k]={src:`img/${k==="imp"?"imposter":k}.webp`,bg}));
 THUMB.imp.d="Find out who’s bluffing";
 const HM_USER='<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
@@ -31,7 +30,7 @@ if(id==="daily")return{n:"Daily Challenge",s:"Same 5 for everyone",go:"start('da
 if(id==="mix")return{n:"Quick Mix",s:"Surprise me",go:"start('mix')"};
 return{n:PG[id].n,s:PG[id].s,go:`info('${id}')`}}
 function hmSections(){const by=t=>Object.keys(PG).filter(k=>INFO[k]&&INFO[k].t.split(" ").includes(t));
-return[["Featured games","g",["daily","mix","imp","wyr","charades","fake"]],["Trivia games","b",["show","artist","lyric","tf","word","gk","flag","pic","brain","feud","song","five","fast","jeo"]],["Party games","n",by("party")],["Drinking games (18+)","o",by("drink")],["Family favorites","y",by("family")],["Date night","r",by("date")],["18+ & Spicy games","s",by("spicy")]]}
+return[["Featured games","g",["daily","mix","imp","wyr","charades"]],["Trivia games","b",["show","artist","lyric","tf","word","gk","flag","pic","brain","feud","song","five","fast","jeo"]],["Party games","n",by("party")],["Drinking games (18+)","o",by("drink")],["Family favorites","y",by("family")],["Date night","r",by("date")],["18+ & Spicy games","s",by("spicy")]]}
 function hmDaily(){const ids=[...Object.keys(CATS),...Object.keys(PG).filter(k=>!k.startsWith("sx"))],h=hash(new Date().toDateString()),f=["g","b","o","r","y"][h%5];
 return{id:ids[h%ids.length],c:HM_C[f]}}
 function hmNext(b){const r=b.parentNode.querySelector(".hm-row"),end=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;
@@ -48,3 +47,4 @@ function settingsX(){return `<div class="top"><button class="link" onclick="home
 V.settings=settingsX;
 function hmReset(b){if(b.dataset.c){try{Object.keys(localStorage).filter(k=>k.startsWith("tq:")).forEach(k=>localStorage.removeItem(k))}catch(e){}b.textContent="Best scores cleared";b.disabled=true}else{b.dataset.c=1;b.textContent="Tap again to clear all best scores"}}
 async function hmRefresh(b){b.textContent="Refreshing…";try{const r=await navigator.serviceWorker.getRegistrations();await Promise.all(r.map(x=>x.unregister()));const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}location.reload()}
+delete PG.fake;delete INFO.fake;
