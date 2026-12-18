@@ -1,7 +1,7 @@
 // Extra party games: One Word Hint, Tabuu, Share or Shot, Mafia
 Object.assign(PG,{
 hint:{n:"One Word Hint",g:"1W",c:"#D9F2E6",s:"One word clue, your teammate guesses"},
-tabuu:{n:"Tabuu",g:"NO!",c:"#FFE0C7",s:"Describe it without the banned words"},
+tabuu:{n:"Taboo",g:"NO!",c:"#FFE0C7",s:"Describe it without the banned words"},
 shot:{n:"Share or Shot",g:"?!",c:"#FFD9E3",s:"Answer honestly or take the forfeit"},
 mafia:{n:"Mafia",g:"MAF",c:"#DAD8EE",s:"The town hunts the mafia"}});
 const NG={hint:1,tabuu:1,shot:1,mafia:1};
