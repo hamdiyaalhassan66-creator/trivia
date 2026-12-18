@@ -47,7 +47,7 @@ h1{margin:8px 0 20px;font-size:36px;line-height:1.1;font-weight:800}
 .hm-logo{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif;font-weight:800;font-size:26px;line-height:1;letter-spacing:.02em;color:#000;paint-order:stroke fill;-webkit-text-stroke:5px #fff}
 .hm-gear{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#000}
 .hm-gear svg{width:28px;height:28px}
-.hm-main{display:flex;flex-direction:column;gap:40px;padding:0 var(--pad) 56px}
+.hm-main{display:flex;flex-direction:column;gap:40px;padding:8px var(--pad) 56px}
 .hm-sec{display:flex;flex-direction:column;gap:16px}
 .hm-h{display:flex;align-items:center;gap:4px;align-self:flex-start;padding:0;border:0;background:none;color:#000;font-size:20px;line-height:24px}
 .hm-row{display:flex;gap:16px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none}
